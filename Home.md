@@ -43,17 +43,23 @@ Una vez comprobado que funciona correctamente podemos compilar el programa ejecu
 Si eso fallase tendremos que poner esta serie de comandos en orden:
 ```
 gcc -c main.c
-
+```
+```
 gcc -c getout.c
-
+```
+```
 gcc -c pantallas.c
-
+```
+```
 gcc -c editor.c
-
+```
+```
 gcc -c historial.c
-
+```
+```
 gcc -c juego.c
-
+```
+```
 gcc -o getout main.o getout.o pantallas.o editor.o historial.o juego.o
 ```
 
