@@ -98,14 +98,78 @@ Hay muchos archivos con código, la motivación detrás de ello es para separar 
 
 Tenemos "main.c" que es el archivo principal que manda ejecutar la función 'getout' que está localizado en "getout.c" que es el que podríamos considerar como el verdadero archivo principal. Este contiene el menú del programa en el que se han utilizado varios 'goto', aunque sea un comando que es preferible no usar dado a lo difícil que es seguir el rastro del programa en este caso simplifica mucho las cosas y por ello su uso.
 
-Dentro del menú nos podemos encontrar que dependiendo de la opción ejecuta diferentes funciones, podemos notar de primeras la funcion 'editor' que en esencia ejecuta el archivo "editor.c" que como su nombre indica es el editor de niveles que nos deja crear niveles personalizados para jugarlos.
+Dentro del menú nos podemos encontrar que dependiendo de la opción ejecuta diferentes funciones, podemos notar de primeras la funcion 'editor' que en esencia ejecuta el archivo "editor.c" que como su nombre indica es el editor de niveles que nos deja crear niveles personalizados para jugarlos.ç
+
+Tenemos también ¨juego.c" que es el archivo que contiene el juego en sí, este es el que se encarga de leer los ficheros y ponerlos en matrices y de renderizar el mapa del jugador.
+
+"historial.c" es el archivo en el que está la función de guardar la partida en el historial el cual escanea el nombre y apellidos y coge el numero de pasos dados guardándolos en el fichero del historial.
+
+"pantallas.c" es un archivo que sirve para guardar todos los menús y cosas que se tienen que imprimir repetidamente.
 
 Hemos utilizado muchos ficheros para dejar claro para que sirve cada uno. Por ello es por lo que hemos utilizado un makefile ya que cada vez que se quiere probar un cambio no es eficiente poner toda la serie de comandos del apartado anterior por si el comando make no funciona.
 
 En total son 4: getout.h , historial.h , juego.h , pantallas.h
 
-getout.h 
+###getout.h
+ 
+```void getout();```Es la funcion principal que contiene el juego completo.
 
+###historial.h
 
+```void verHistorial();```Imprime lo guardado en el fichero "historial.txt".
+
+###juego.h
+
+```
+typedef struct 
+{
+    int x, y;
+}dosDatos;
+```
+Esta es la estructura que hemos utilizado para almacenar dos datos, normalmente se comportan como unas coordenadas pero se puede utilizar en cualquier situación en la que se necesiten dos datos como en la definición de dimensiones de los mapas.
+
+```void Facil(int *exito, int *movimientos);```Inicia el juego en dificultad fácil.
+
+```void Medio(int *exito, int *movimientos);```Inicia el juego en dificultad media.
+
+```void Dificil(int *exito, int *movimientos);```Inicia el juego en dificultad alta.
+
+```void Personalizado(int *exito, int *movimientos);```Inicial el juego con mapas personalizados.
+
+```int juego(FILE *map, char dificultad, int *movimientos);```Es la función que inicia el renderizado el mapa y se encarga del movimiento del jugador detectando si este ha llegado a la meta. 
+
+```dosDatos analizar_posicion_jugador(char mapas[][200][200], dosDatos medidas[], int mapa_jugable);```Escanea la matriz del mapa actual y encuentra la posición del jugador devolviendo las coordenadas correspondientes.
+
+```dosDatos analizar_posicion_salida(char mapas[][200][200], dosDatos medidas[], int mapa_jugable);```Escanea la matriz del mapa actual y encuentra la posición de la salida hasta que esta se convierte en 'x' que es el jugador lo cual hace que el bucle del propio juego termine y empiece el del historial.
+
+```void decidir_posicion(char mapas[][200][200],dosDatos medidas[], int mapa_jugable, char dificultad);```Esta función se encarga de pedir las coordenadas iniciales en las que quiere aparecer el jugador. Se encarga también de detectar si en esa coordenada hay una pared o no. 
+
+```void mov(char mapas[][200][200], dosDatos medidas[], int mapa_jugable, char *pista, int *quit);```Detecta una tecla y actualiza las coordenadas del jugador en la matriz, de esta manera se produce el movimiento en el juego.
+
+```void Pista_meta(char mapas[][200][200], dosDatos medidas[], int mapa_jugable);```Comprueba la posición del jugador y la posición de la meta y las compara dando como resultado (si la opción está activada) dos pistas con relación a la posición relativa de la meta.
+
+```int imprimir_mapa_entero(char mapas[][200][200], dosDatos medidas[], int numero_mapas);```Esta es la función que se ocupa de imprimir el mapa entero, es lo que se ve cuando se quiere escoger un mapa personalizado.
+
+```void imprimir_area(char mapas[][200][200], dosDatos medidas[], int mapa_jugable);```Detecta la posición del jugador e imprime los alrededores del jugador. De esta manera se consigue que el mapa sea más grande que la pantalla.
+
+```void imprimir_lab(char mapa[50][50], dosDatos medidas, dosDatos posicion, char paredes[50][50]);```Es lo que imprime la plantilla del mapa en el modo editor. Esta función también se encarga de actualizar con todos los cambios realizados en el editor como por ejemplo cuando se pone una pared o la meta.
+
+```dosDatos editar_lab(char mapa[50][50], dosDatos medidas, dosDatos posicion, char caso);```Esta es la función que detecta que tecla se ha presionado en el editor y hace los cambios acordes dentro de la matriz para que la función anterior lo pueda imprimir.
+
+```dosDatos mover_cursor(char mapa[50][50], dosDatos medidas, dosDatos posicion, char caso);```Es la que se encarga almacenar las coordenadas del cursor en el editor. Si detecta que el usuario se está intentando salir del mapa este lo devuelve a dentro de la zona permitida.
+
+```char detectar_salida(char mapa[50][50], dosDatos medidas, dosDatos posicion);```Detecta si hay una meta en el mapa del editor además de no dejarte poner más de una meta. Si no hay entonces no deja guardar el mapa. 
+
+```char guardar();```Pregunta al usuario si quiere guardar el mapa y si es así guarda las dimensiones del mapa junto a este en el fichero.
+
+```char salida();```Pregunta al usuario si de verdad quiere salir del editor sin guardar. Si es así entonces devuelve al usuario a la pantalla de inicio.
+
+```void editor();```Función que utiliza todas las anteriores hasta que se sale o se guarda el mapa que se está editando.
+
+```void guardar_numero_pasos(int *num_pasos);```Abre fichero y almacena pasos utilizados además de un nombre y un apellido como usuario.
+
+###pantallas.h
+
+Todas las funciones de "pantallas.h" tienen nombres que explican lo que son.
 
 ## Miscelánea
