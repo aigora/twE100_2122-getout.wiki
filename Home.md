@@ -173,3 +173,5 @@ Esta es la estructura que hemos utilizado para almacenar dos datos, normalmente 
 Todas las funciones de "pantallas.h" tienen nombres que explican lo que son.
 
 ## Miscelánea
+
+Hay bastantes cosas escondidas que utilizan todas las funciones random que hay en el código. Queda a discreción del jugador intentar descubrirlas todas por prueba o error o bien leyendo todo el código :).
